@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This meta tag is essential for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helvetica Scroll List - Full Width</title>
+
+    <style>
+        /* 
+         * CSS STYLES 
+         */
+
+        /* 1. Basic Page Setup */
+        body {
+            background-color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: left; 
+            align-items: left;
+            min-height: 100vh;
+            padding: 2em 7%; 
+            box-sizing: border-box;
+            overflow: hidden; 
+        }
+
+        /* 2. The Static Viewport Wrapper */
+        .viewport-wrapper {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+        }
+
+        /* 3. Main Scrolling Container */
+        .container {
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;   
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 4. Text Fade-out Mask on the Container */
+        .container {
+            -webkit-mask-image: linear-gradient(to bottom, 
+                transparent 0%, 
+                black 20%, 
+                black 80%, 
+                transparent 100%
+            );
+            mask-image: linear-gradient(to bottom, 
+                transparent 0%, 
+                black 20%, 
+                black 80%, 
+                transparent 100%
+            );
+        }
+
+        /* 5. The Scrolling Content Styling */
+        .list-content {
+            padding: 0 1.5em;
+        }
+
+        .list-content a {
+            display: block;
+            font-size: 4rem;
+            font-weight: 500;
+            margin: 0;
+            padding: 0.1em 0;
+            text-decoration: none;
+            user-select: none;
+            color: #444444; 
+            line-height: 0.8; 
+        }
+
+        /* 6. The Static "Glow" Overlays */
+        .viewport-wrapper::before,
+        .viewport-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: white;
+            filter: blur(20px);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .viewport-wrapper::before {
+            top: -50px;
+        }
+
+        .viewport-wrapper::after {
+            bottom: -50px;
+        }
+        
+        /* 
+         * 7. Responsive Adjustments for Mobile 
+         * This section makes the layout adapt to smaller screens.
+        */
+        @media (max-width: 768px) {
+            body {
+                padding: 2em 1.5em;
+            }
+            .list-content a {
+                font-size: 1.8rem;
+            }
+
+            /* --- NEW: MOBILE-SPECIFIC BLUR ADJUSTMENT --- */
+            /* This makes the blur effect smaller and more proportional on mobile screens. */
+            .viewport-wrapper::before,
+            .viewport-wrapper::after {
+                height: 70px; /* Reduced height for the blur area */
+                filter: blur(15px); /* Slightly less intense blur */
+            }
+            .viewport-wrapper::before {
+                top: -35px;
+            }
+            .viewport-wrapper::after {
+                bottom: -35px;
+            }
+            /* --- END OF NEW CODE --- */
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="viewport-wrapper">
+        <div class="container">
+            <div class="list-content">
+                <!-- Padding divs to allow the first and last items to scroll fully into view -->
+                <div style="height: 30vh;"></div> 
+
+                <a href="#">10th August, 25—Domain Dependent</a>
+                <a href="#">02—Aurora</a>
+                <a href="#">03—Canticum Novum</a>
+                <a href="#">04—Vox Populi</a>
+                <a href="#">05—Interludium</a>
+                <a href="#">06—Machina</a>
+                <a href="#">07—Silentium</a>
+                <a href="#">08—Praefatio Vana</a>
+                <a href="#">09—Nos Sumus</a>
+                <a href="#">10—Micare</a>
+
+                <div style="height: 30vh;"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
